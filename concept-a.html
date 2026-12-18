@@ -313,7 +313,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
 .nbk-body { font: 400 16px/1.6 var(--font-text); color: var(--ink-muted); margin: 0; }
 .nbk-small { font: 400 13px/18px var(--font-num); color: var(--ink-muted); }
 .nbk-ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-8); }
-.nbk-sample { display: inline-block; font: 500 10px/1 var(--font-num); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 4px 8px; vertical-align: middle; }
+.nbk-sample { display: inline-block; font: 500 11.5px/1 var(--font-num); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 4px 8px; vertical-align: middle; }
 [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
 [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
@@ -735,7 +735,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
     </ol>
   </div>
 </section>
-<section class="nbk-sec nbk-sec--deep" id="contact" data-band="silver" data-theme="light" data-nav="Contact" style="padding-top:0">
+<section class="nbk-sec nbk-sec--deep" id="contact" data-band="silver" data-theme="light" data-nav="Contact">
   <div class="nbk-wrap nbk-contact">
     <div>
       <p class="nb-eyebrow">Questions first?</p>
@@ -1307,7 +1307,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
 function sync(){var dark=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',dark?'true':'false');}
 sync();b.addEventListener('click',function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);
 try{localStorage.setItem('tt-theme',n);}catch(e){}sync();});})();</script>
-<style id="tt-motion">
+<style id="tt-motion">[data-band] input::placeholder,[data-band] textarea::placeholder{color:#5d6166;opacity:1}
 /* Troy & Tare: contrast sections + motion pass (2026-12-18).
    Thesis: metal is struck and weighed. Dark "ink" sections arrive as blanks and are struck flat;
    the hero tiles drop onto the scale and settle; headings rise out of the die. */
