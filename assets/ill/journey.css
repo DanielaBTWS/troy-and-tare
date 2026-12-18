@@ -108,7 +108,7 @@
 .jr--scroll .jr-step { display: grid; gap: 18px; }
 .jr--scroll .jr-word { margin: 0 0 10px; font-weight: 500; font-size: 0.75rem; letter-spacing: var(--tt-caps-track, 0.24em); text-transform: uppercase; color: var(--jr-accent); }
 .jr--scroll .jr-n { font-variant-numeric: tabular-nums lining-nums; margin-right: 6px; }
-.jr--scroll .jr-title { font-family: var(--tt-display, Georgia, serif); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.06; letter-spacing: -0.012em; margin-bottom: 10px; }
+.jr--scroll .jr-title { font-family: var(--tt-display, Archivo, sans-serif); font-weight: 600; font-stretch: 112.5%; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.06; letter-spacing: -0.012em; margin-bottom: 10px; }
 .jr--scroll .jr-line { font-size: var(--tt-step-0, 1rem); line-height: 1.6; }
 /* side-by-side art + copy when the column is wide but pinning is off (no JS, short screens, reduced motion) */
 @container (min-width: 700px) {

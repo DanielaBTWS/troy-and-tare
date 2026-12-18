@@ -24,7 +24,7 @@ TOGGLE_CSS = """
 /* Theme toggle: light by default (Austin, Dec 2026), one quiet icon button */
 .tt-theme{display:inline-grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink-muted);cursor:pointer;transition:color .2s ease,background-color .2s ease}
 .tt-theme:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.tt-theme:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}@media (max-width:560px){.nbk-top .nbk-head .nb-mark{gap:8px}.nbk-top .nbk-head .nb-mark__word{font-size:19px;white-space:nowrap}.nbk-top .nbk-head__cta{gap:2px}.nbk-top .nbk-head__cta .nb-btn{padding:10px 12px}}@media (max-width:360px){.nbk-top .nbk-head .nb-mark__word{display:none}}
+.tt-theme:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}@media (max-width:560px){.nbk-top .nbk-head .nb-mark{gap:8px}.nbk-top .nbk-head .nb-mark__word{font-size:19px;white-space:nowrap}.nbk-top .nbk-head__cta{gap:2px}.nbk-top .nbk-head__cta .nb-btn{padding:10px 12px}}@media (max-width:360px){.nbk-top .nbk-head .nb-mark__word{display:none}}/* 2026-12-18 less-template pass */.nb-eyebrow:has(+ h1),.nb-eyebrow:has(+ h2),.nb-eyebrow:has(+ .nbk-h2){display:none}.nbk-way{display:none!important}.nb-horizon::after{content:none}.nbk-nav{background:var(--surface)}@media (min-width:768px){.nbk-foot .md\:grid-cols-12{grid-template-columns:2fr 1fr 1fr}}
 .tt-theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tt-theme .tt-sun{display:none}
 [data-theme="dark"] .tt-theme .tt-sun{display:block}
