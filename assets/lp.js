@@ -114,3 +114,16 @@
     });
   });
 })();
+
+/* 2026-12-18: contrast sections take the opposite theme of the page; headings rise from a mask. */
+(function () {
+  var d = document.documentElement, cs = [].slice.call(document.querySelectorAll('[data-contrast]'));
+  function sync() { var dark = d.getAttribute('data-theme') === 'dark'; cs.forEach(function (s) { s.setAttribute('data-theme', dark ? 'light' : 'dark'); }); }
+  sync();
+  if ('MutationObserver' in window) new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var hs = [].slice.call(document.querySelectorAll('main h2, .sec h2'));
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+  hs.forEach(function (h) { if (h.getBoundingClientRect().top > innerHeight) { h.classList.add('lp-h'); io.observe(h); } });
+})();

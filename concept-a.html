@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta name="robots" content="noindex, nofollow" />
-<script>(function(){try{var t=localStorage.getItem('tt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>document.documentElement.classList.add('tt-motion');(function(){try{var t=localStorage.getItem('tt-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="icon" href="data:,">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -627,7 +627,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
   </div>
 </section>
 
-<section class="nbk-sec--tight nbk-sec--deep" aria-label="Our promises">
+<section class="nbk-sec--tight nbk-sec--deep" aria-label="Our promises" data-band="silver" data-theme="light">
   <div class="nbk-wrap">
     <div class="nbk-facts" data-reveal>
       <div class="nbk-fact"><b>Live spot</b><span>Every price follows the market.</span></div>
@@ -658,7 +658,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
 </section>
 <div class="nb-horizon" aria-hidden="true"></div>
 
-<section class="nbk-sec nbk-paper" id="why" data-nav="Why us" data-theme="light" data-nb-strike>
+<section class="nbk-sec nbk-paper" id="why" data-nav="Why us" data-contrast data-nb-strike>
   <div class="nb-strike__in nbk-wrap">
     <p class="nb-eyebrow">What the price is made of</p>
     <h2 class="nbk-h2">Weighed honestly.</h2>
@@ -701,7 +701,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
   </div>
 </section>
 
-<section class="nbk-sec nbk-sec--deep" id="price" data-nav="How we price">
+<section class="nbk-sec nbk-sec--deep" id="price" data-band="gold" data-theme="light" data-nav="How we price">
   <div class="nbk-wrap">
     <p class="nb-eyebrow">The whole price, up front</p>
     <h2 class="nbk-h2">Spot + premium = your price.</h2>
@@ -735,7 +735,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
     </ol>
   </div>
 </section>
-<section class="nbk-sec nbk-sec--deep" id="contact" data-nav="Contact" style="padding-top:0">
+<section class="nbk-sec nbk-sec--deep" id="contact" data-band="silver" data-theme="light" data-nav="Contact" style="padding-top:0">
   <div class="nbk-wrap nbk-contact">
     <div>
       <p class="nb-eyebrow">Questions first?</p>
@@ -758,7 +758,7 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
 </section>
 
 <!-- Footer -->
-<footer class="nbk-foot">
+<footer class="nbk-foot" data-contrast>
   <div class="container-narrow py-10 grid md:grid-cols-3 gap-8 text-[13px]">
     <div>
   <a class="nb-mark" href="#top" aria-label="Troy and Tare, home"><span class="nb-mark__tile" aria-hidden="true"><span class="nb-mark__n">0</span><span class="nb-mark__s">Tt</span></span><span class="nb-mark__word">Troy <em>&amp;</em> Tare</span></a>
@@ -1307,5 +1307,165 @@ html body { background: var(--surface-deep) !important; color: var(--ink) !impor
 function sync(){var dark=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',dark?'true':'false');}
 sync();b.addEventListener('click',function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);
 try{localStorage.setItem('tt-theme',n);}catch(e){}sync();});})();</script>
+<style id="tt-motion">
+/* Troy & Tare: contrast sections + motion pass (2026-12-18).
+   Thesis: metal is struck and weighed. Dark "ink" sections arrive as blanks and are struck flat;
+   the hero tiles drop onto the scale and settle; headings rise out of the die. */
+
+/* Palette "colour by metal" (picked 2026-12-18): white base; gold, silver and graphite as colour blocks. */
+[data-theme="light"] {
+  --surface-deep: #ffffff; --surface: #f6f5f2; --surface-raised: #ffffff;
+  --ink: #141414; --ink-muted: #55534e;
+  --gold: #7d5c12; --gold-fill: #d4a537; --gold-fill-hover: #c29423; --on-gold: #141414;
+  --metal-au: #7d5c12; --metal-ag: #5d6166; --metal-pt: #2b3036;
+  --line: rgba(20,20,20,0.12); --line-strong: rgba(20,20,20,0.3); --focus-ring: #7d5c12;
+  --shadow-lift: 0 24px 48px -28px rgba(20,20,20,0.28);
+}
+[data-theme="dark"] {
+  --surface-deep: #1f2226; --surface: #24282d; --surface-raised: #2b3036;
+  --ink: #f2f3f4; --ink-muted: #b8bec4;
+  --gold: #e9c46a; --gold-fill: #d4a537; --gold-fill-hover: #e9c46a; --on-gold: #141414;
+  --metal-au: #e9c46a; --metal-ag: #d9dde1; --metal-pt: #b8bec4;
+  --line: rgba(242,243,244,0.14); --line-strong: rgba(242,243,244,0.34); --focus-ring: #e9c46a;
+  --scrim: rgba(20,22,25,0.6); --shadow-lift: 0 24px 48px -28px rgba(0,0,0,0.7);
+}
+[data-band="gold"] {
+  --surface-deep: #d4a537; --surface: #ddb247; --surface-raised: #f3dc9c;
+  --ink: #141414; --ink-muted: #3d300f;
+  --gold: #141414; --gold-fill: #141414; --gold-fill-hover: #000000; --on-gold: #f6f5f2;
+  --metal-au: #141414; --metal-ag: #141414; --metal-pt: #141414;
+  --line: rgba(20,20,20,0.18); --line-strong: rgba(20,20,20,0.42); --focus-ring: #141414;
+}
+[data-band="silver"] {
+  --surface-deep: #d9dde1; --surface: #e3e6e9; --surface-raised: #f4f5f6;
+  --ink: #141414; --ink-muted: #3f454b;
+  --gold: #5e450d; --metal-au: #5e450d; --metal-ag: #3f454b; --metal-pt: #2b3036;
+  --line: rgba(20,20,20,0.14); --line-strong: rgba(20,20,20,0.34); --focus-ring: #141414;
+}
+[data-band] { background: var(--surface-deep) !important; color: var(--ink); }
+
+/* Hero tiles wear their metal. */
+.nbk-el--au { background: #e9c46a !important; border-color: #e9c46a !important; }
+.nbk-el--ag { background: #d9dde1 !important; border-color: #d9dde1 !important; }
+.nbk-el--pt { background: #2b3036 !important; border-color: #2b3036 !important; }
+.nbk-el--au, .nbk-el--ag, .nbk-el--au .nbk-el__sym, .nbk-el--ag .nbk-el__sym, .nbk-el--au .nbk-el__px, .nbk-el--ag .nbk-el__px { color: #141414 !important; }
+.nbk-el--au .nbk-small, .nbk-el--ag .nbk-small, .nbk-el--au .nbk-el__top, .nbk-el--ag .nbk-el__top, .nbk-el--au .nbk-el__name, .nbk-el--ag .nbk-el__name { color: rgba(20,20,20,.72) !important; }
+.nbk-el--pt, .nbk-el--pt .nbk-el__sym, .nbk-el--pt .nbk-el__px { color: #eef0f2 !important; }
+.nbk-el--pt .nbk-small, .nbk-el--pt .nbk-el__top, .nbk-el--pt .nbk-el__name { color: #b8bec4 !important; }
+.nbk-el .nbk-el__foot { border-color: rgba(20,20,20,.16) !important; }
+.nbk-el--pt .nbk-el__foot { border-color: rgba(238,240,242,.18) !important; }
+
+.nb-horizon::after { content: none !important; }
+.nbk-h1, .nbk-h2, .nbk-h3 { text-wrap: balance; }
+.nbk-body, .nbk-lead, .nb-formula__note, .nbk-lock__msg { text-wrap: pretty; }
+
+/* Contrast: [data-contrast] sections always take the opposite theme of the page (JS sets data-theme). */
+[data-contrast] { background: var(--surface-deep) !important; color: var(--ink); }
+[data-contrast] .nbk-lock__card, [data-contrast] .nb-card, [data-contrast] .nbk-guide { background: var(--surface-raised); }
+.nbk-foot[data-contrast] { border-top: 0 !important; }
+[data-contrast] .nb-strike__in, .nb-strike[data-contrast] > .nbk-wrap { position: relative; }
+
+/* Hero choreography: copy rises, tiles drop onto the scale and settle with a tare wobble. */
+.tt-motion .nbk-hero .nbk-lead, .tt-motion .nbk-hero .nbk-ctas { animation: tt-rise .9s cubic-bezier(.16,1,.3,1) backwards; }
+.tt-motion .nbk-hero .nbk-lead { animation-delay: .35s; }
+.tt-motion .nbk-hero .nbk-ctas { animation-delay: .47s; }
+.tt-motion .nbk-hero .nbk-el { animation: tt-settle 1.05s cubic-bezier(.16,1,.3,1) backwards; transform-origin: 50% 100%; }
+.tt-motion .nbk-hero .nbk-el--au { animation-delay: .62s; }
+.tt-motion .nbk-hero .nbk-el--ag { animation-delay: .74s; }
+.tt-motion .nbk-hero .nbk-el--pt { animation-delay: .86s; }
+@keyframes tt-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes tt-settle {
+  0%   { opacity: 0; transform: translateY(-46px) rotate(-2.2deg); }
+  55%  { opacity: 1; transform: translateY(4px) rotate(.7deg); }
+  78%  { transform: translateY(-1px) rotate(-.25deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Headings rise out of a mask when they enter. Content stays visible without JS (class set by script). */
+.tt-motion .tt-h { clip-path: inset(-.2em -.2em 100% -.2em); transform: translateY(.4em); transition: clip-path 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+.tt-motion .tt-h.is-in { clip-path: inset(-.2em -.2em -.25em -.2em); transform: none; }
+
+/* Gold rule draws under each contrast heading as it lands. */
+[data-contrast] .tt-h { position: relative; }
+[data-contrast] .tt-h::after { content: ""; position: absolute; left: 0; bottom: -.28em; width: 2.2em; height: 2px; background: var(--gold-fill); transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s .35s cubic-bezier(.16,1,.3,1); }
+[data-contrast] .tt-h.is-in::after, .no-tt-motion [data-contrast] .tt-h::after { transform: scaleX(1); }
+
+/* Spot ticker runs as a slow continuous band. */
+.nbk-top .nb-ticker .nbk-wrap { overflow: hidden; }
+.tt-ticker { display: flex; gap: var(--space-8); width: max-content; animation: tt-marquee 38s linear infinite; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.tt-ticker-clip { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.nb-ticker:hover .tt-ticker { animation-play-state: paused; }
+@keyframes tt-marquee { to { transform: translateX(-50%); } }
+
+/* Photo band: the frame slowly closes in while it crosses the screen. */
+.nbk-band .nb-strips__img { transform: scale(calc(1.14 - var(--z, 1) * .14)); transform-origin: 50% 60%; will-change: transform; }
+
+/* Primary buttons: a light sweep across the gold on hover. */
+.nb-btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+.nb-btn--primary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgba(255,250,235,.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s cubic-bezier(.16,1,.3,1); }
+.nb-btn--primary:hover::before { transform: translateX(120%); }
+
+/* Product cards: the card face lifts, the card box stays put (no hover jitter). */
+.nb-card { transition: border-color .3s, box-shadow .4s cubic-bezier(.16,1,.3,1); }
+.nb-card:hover { box-shadow: var(--shadow-lift); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-motion .nbk-hero .nbk-lead, .tt-motion .nbk-hero .nbk-ctas, .tt-motion .nbk-hero .nbk-el { animation: none; }
+  .tt-motion .tt-h { clip-path: none; transform: none; transition: none; }
+  [data-contrast] .tt-h::after { transform: scaleX(1); transition: none; }
+  .tt-ticker { animation: none; }
+  .nbk-band .nb-strips__img { transform: none; }
+  .nb-btn--primary::before { display: none; }
+}
+</style>
+<script id="tt-motion-js">
+(function () {
+  var d = document.documentElement, T = window.TroyTare;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  /* Contrast sections take the opposite theme of the page, and follow the toggle. */
+  var contrast = $$('[data-contrast]');
+  function sync() { var dark = d.getAttribute('data-theme') === 'dark'; contrast.forEach(function (s) { s.setAttribute('data-theme', dark ? 'light' : 'dark'); }); }
+  sync();
+  if ('MutationObserver' in window) new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* Struck sections: every contrast section arrives as a blank and is struck flat. */
+  if (T && T.strike) contrast.concat($$('section[data-band]:not(.nbk-sec--tight)')).forEach(function (s) { if (s.tagName === 'SECTION' && !s.classList.contains('nb-strike')) T.strike(s); });
+
+  /* Headings rise out of the die. */
+  var hs = $$('.nbk-h2').filter(function (h) { return !h.closest('.nbk-band'); });
+  hs.forEach(function (h) { h.classList.add('tt-h'); });
+  if (reduce || !('IntersectionObserver' in window)) { hs.forEach(function (h) { h.classList.add('is-in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    hs.forEach(function (h) { io.observe(h); });
+  }
+
+  /* Spot ticker: one continuous band (duplicate set hidden from assistive tech). */
+  var tk = document.querySelector('.nbk-top .nb-ticker .nbk-wrap');
+  if (tk && !reduce) {
+    var items = $$('.nb-ticker__item', tk);
+    if (items.length) {
+      var clip = document.createElement('div'); clip.className = 'tt-ticker-clip';
+      var track = document.createElement('div'); track.className = 'tt-ticker';
+      for (var r = 0; r < 4; r++) items.forEach(function (it) {
+        var c = r === 0 ? it : it.cloneNode(true);
+        if (r > 0) c.setAttribute('aria-hidden', 'true');
+        track.appendChild(c);
+      });
+      clip.appendChild(track);
+      tk.insertBefore(clip, tk.firstChild);
+    }
+  }
+
+  /* Photo band closes in while it crosses the viewport. */
+  if (T && T.scrub) $$('.nbk-band').forEach(function (b) {
+    T.scrub(b, function (p) { b.style.setProperty('--z', p.toFixed(4)); }, { from: 1, to: -0.2 });
+  });
+})();
+</script>
 </body>
 </html>

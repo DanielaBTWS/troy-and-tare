@@ -14,8 +14,8 @@
   container-type: inline-size;
 }
 .ill--journey[data-ill-ground="light"] {
-  --jr-stage: #eae3d3; --jr-edge: rgba(122, 92, 34, 0.22); --jr-title-dim: rgba(26, 25, 22, 0.45);
-  --tj-wall: #ece5d6; --tj-counter: #ddd3bf; --tj-night: #2a261f; --tj-device: #1a1916; --tj-glass: #fffdf8; --tj-card: #f4efe4; --tj-ash: #8a8273; --tj-ash2: #d8cfbd;
+  --jr-stage: #eef0f2; --jr-edge: rgba(122, 92, 34, 0.22); --jr-title-dim: rgba(26, 25, 22, 0.45);
+  --tj-wall: #f3f4f5; --tj-counter: #dfe2e5; --tj-night: #2a261f; --tj-device: #1a1916; --tj-glass: #fffdf8; --tj-card: #f4efe4; --tj-ash: #8a8273; --tj-ash2: #d8cfbd;
   --tj-line: #7a5c22; --tj-line-soft: rgba(122, 92, 34, 0.3); --tj-shadow: rgba(26, 25, 22, 0.16);
   --jr-title: #1a1916; --jr-text: #5e594f; --jr-accent: #7a5c22;
 }
