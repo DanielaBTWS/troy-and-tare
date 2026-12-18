@@ -1,0 +1,23 @@
+/* Troy & Tare illustration kit: shared base. Lead-owned; components add their own file.
+   Theming: set data-ill-ground="dark" (default) or "light" on the .ill root. */
+.ill { --ill-ground: var(--tt-iron); --ill-plane: var(--tt-oak); --ill-plane-2: #353d2b; --ill-line: var(--tt-gold);
+  --ill-line-soft: rgba(223, 210, 160, 0.42); --ill-cloth: var(--tt-cream); --ill-wood: #6b4a2b; --ill-wood-2: #87603a;
+  --ill-glow: var(--tt-coal); --ill-ember: #d9692f; --ill-flame: #f2c37a; --ill-text: var(--tt-cream); --ill-muted: rgba(244, 240, 231, 0.74);
+  position: relative; margin: 0; color: var(--ill-text); }
+.ill[data-ill-ground="light"] { --ill-ground: var(--tt-linen); --ill-plane: var(--tt-cream-2, #e9e3d4); --ill-plane-2: #ddd5c3;
+  --ill-line: var(--tt-brass); --ill-line-soft: rgba(111, 93, 37, 0.35); --ill-cloth: #fffdf8; --ill-text: var(--tt-ink); --ill-muted: var(--tt-smoke); }
+.ill svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ill svg [vector-effect], .ill svg .ln { vector-effect: non-scaling-stroke; }
+/* The visible "Illustration" tag required by the brief and FMT 8A */
+.ill__tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--tt-sans); font-weight: 500; font-size: 0.72rem;
+  letter-spacing: var(--tt-caps-track); text-transform: uppercase; color: var(--ill-muted); }
+.ill__tag::before { content: ""; width: 14px; height: 1px; background: currentColor; }
+.ill__live { min-height: 1.6em; }
+/* Scene entrance: content is visible by default; JS adds .ill-armed then .ill-in */
+.ill-armed .ill-enter { opacity: 0; transform: translateY(14px); }
+.ill-armed.ill-in .ill-enter { opacity: 1; transform: none; transition: opacity 0.5s var(--tt-ease), transform 0.5s var(--tt-ease); }
+@media (prefers-reduced-motion: reduce) {
+  .ill *, .ill *::before, .ill *::after { animation: none !important; transition: none !important; }
+  .ill-armed .ill-enter { opacity: 1; transform: none; }
+}
+@media print { .ill-armed .ill-enter { opacity: 1 !important; transform: none !important; } }
